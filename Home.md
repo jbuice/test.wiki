@@ -52,6 +52,36 @@ Important configuration files are as follows:
     * By default the log path is set to: `path.logs: /telosevm/elastic/es1/logs`
     * For simplicity, xpack security is disabled and Elastic port 9200 is limited to localhost and can also be managed by firewall. For setting up your own security needs, please see this guide: https://www.elastic.co/guide/en/elasticsearch/reference/current/security-minimal-setup.html
   * The Java Heap size has been changed from default here: `/telosevm/elastic/es1/config/jvm.options.d/heap.options` to 24GB. You may modify it as needed.
+* Nodeos
+  * /telosevm/nodeos/config.ini
+    * Adjust `agnet-name` as needed.
+* telos-evm-rpc
+  * /telosevm/telos-evm-rpc/config.json
+* telosevm-translator
+    * /telosevm/telosevm-translator/config.json
+* Kibana (Optional)
+  */telosevm/kibana/config/kibana.yml
+
+## Bring the node online:
+1. Start the nodeos process
+   * `/telosevm/nodeos/start.sh`
+   * To confirm the node is running, `tail -f /telosevm/nodeos/logs/nodeos.log`
+   * It is recommended to include this directory in your `logrotate.d` configs.
+   * You will know the node is at head when the received block count increments every .5 seconds.
+1. Start the Elastic Search process
+   * `/telosevm/elastic/start_elastic_es1.sh`
+   * To confirm no issues at startup, check logs here: `tail -f /telosevm/elastic/es1/logs/rpc4.us.telos.net.log`. If the Elastic node name is changed from the default, the log name will also change and the new name should be used.
+   * The status of the node can be checked locally by running `curl -X GET "localhost:9200/_cluster/health?wait_for_status=yellow&timeout=50s&pretty"`
+1. After Elastic is confirmed running and the state is green, start the Telos EVM Translator Service. After starting, this service will be managed by PM2 under the user profile that started the service.
+   * Run `/telosevm/telosevm-translator/start.sh`
+   * Check status by running `pm2 status`
+   * Check logs by running `pm2 log telosmain-evm15-translator`
+   * Start-up will go through a gap check against Elastic Search data. After the gap search is complete, it will begin pull data from the local nodeos service on port 19000. Once caught up to head, it will start syncing at 2 blocks per second.
+2. After the Translator is running, the RPC service should be started. After running the start script, this process will also be managed by PM2.
+   * `/telosevm/telos-evm-rpc/start.sh`
+   * Check status by running `pm2 status`
+   * Check logs by running `pm2 log telos-mainnet-15-RPC`
+
 
 ## Firewall Ports Required
 This package is meant to serve as an all-in-one RPC node. If services are going to be split between servers for performance or other reasons, the follow ports will be required. 
