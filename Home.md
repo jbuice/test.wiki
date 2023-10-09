@@ -43,13 +43,26 @@ untar/gzip the telosevm.tgz file: `tar -zxvf /path/to/file/telosevm.tgz -C /dest
 It is recommended to run all the following services under a common account and directory permissions structure. Create something like a `telos` user where admins can `sudo su - telos` and perform administrative functions.
 
 ## Set config paths as needed
-Import configuration files are as follows:
+Important configuration files are as follows:
 
 * Elastic
   * /telosevm/elastic/es1/config/elasticsearc.yml
-  * Set `cluster.name` to whatever you desire.
-  * By default the data path is set to: `path.data: /telosevm/data/elastic_data/es1`
-  * By default the log path is set to: `path.logs: /telosevm/elastic/es1/logs`
-  * For simplicity, xpack security is disabled and Elastic port 9200 is limited to localhost and can also be managed by firewall. For setting up your own security needs, please see this guide: https://www.elastic.co/guide/en/elasticsearch/reference/current/security-minimal-setup.html
-  * The Java Heap size has been changed from default here: `/telosevm/elastic/es1/config/jvm.options.d/heap.options` to 24GB. You may modify as needed.
+    * Set `cluster.name` to whatever you desire. Changing this will also change the log file names.
+    * By default the data path is set to: `path.data: /telosevm/data/elastic_data/es1`
+    * By default the log path is set to: `path.logs: /telosevm/elastic/es1/logs`
+    * For simplicity, xpack security is disabled and Elastic port 9200 is limited to localhost and can also be managed by firewall. For setting up your own security needs, please see this guide: https://www.elastic.co/guide/en/elasticsearch/reference/current/security-minimal-setup.html
+  * The Java Heap size has been changed from default here: `/telosevm/elastic/es1/config/jvm.options.d/heap.options` to 24GB. You may modify it as needed.
+
+## Firewall Ports Required
+This package is meant to serve as an all-in-one RPC node. If services are going to be split between servers for performance or other reasons, the follow ports will be required. 
+* 8888 - Nodeos API
+* 9876 - Nodeos Peering
+* 19000 - Nodeos State History
+* 9200 - Elastic Search
+* 5601 - Kibana HTTP
+* 7000 - Telos EVM RPC
+* 7400 - Telos EVM RPC Websocket
+* 7300 - Telos EVM Translator Websocket
+
+
 
