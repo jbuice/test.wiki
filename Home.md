@@ -82,6 +82,11 @@ Important configuration files are as follows:
    * Check status by running `pm2 status`
    * Check logs by running `pm2 log telos-mainnet-15-RPC`
 
+## Testing RPC
+The RPC can be accessed on port 7000. When allowing outside access, it is recommended to run an nginx reverse proxy on ports 80 and 443 with an appropriate SSL certificate.
+
+Running `curl http://localhost:7000/evm -X POST -H "Content-Type: application/json" --data '{"method":"eth_blockNumber","params":[],"id":1,"jsonrpc":"2.0"}'` should result in the latest EVM block and running this command repeatedly should result in an incrementing hex value.
+
 
 ## Firewall Ports Required
 This package is meant to serve as an all-in-one RPC node. If services are going to be split between servers for performance or other reasons, the follow ports will be required. 
