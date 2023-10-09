@@ -87,6 +87,11 @@ The RPC can be accessed on port 7000. When allowing outside access, it is recomm
 
 Running `curl http://localhost:7000/evm -X POST -H "Content-Type: application/json" --data '{"method":"eth_blockNumber","params":[],"id":1,"jsonrpc":"2.0"}'` should result in the latest EVM block and running this command repeatedly should result in an incrementing hex value.
 
+## Gracefully stopping all services
+All services can be gracefully stopped as follows:
+* `pm2 stop all`
+* `/telosevm/elastic/stop_elastic_es1.sh`
+* `/telosevm/nodeos/stop.sh`
 
 ## Firewall Ports Required
 This package is meant to serve as an all-in-one RPC node. If services are going to be split between servers for performance or other reasons, the follow ports will be required. 
